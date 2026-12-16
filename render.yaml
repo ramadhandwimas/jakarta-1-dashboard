@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: jakarta-1-dashboard-preview
+    runtime: node
+    plan: free
+    region: singapore
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm exec --offline -- next start --hostname 0.0.0.0
+    envVars:
+      - key: JAKARTA1_PREVIEW
+        value: "1"
+      - key: JAKARTA1_PREVIEW_USER
+        sync: false
+      - key: JAKARTA1_PREVIEW_PASSWORD
+        sync: false
